@@ -71,6 +71,7 @@ import net.mcreator.element.converter.v2026_2.VillagerTradeSplitter;
 import net.mcreator.element.converter.v2026_3.BEBlockOreReplacementBlocksFixer;
 import net.mcreator.element.converter.v2026_3.BedrockRecipeWildcardItemsFixer;
 import net.mcreator.element.converter.v2026_3.CoralFeaturesRemover;
+import net.mcreator.element.converter.v2026_3.RecipeRemovedWildcardItemsFixer;
 import net.mcreator.generator.GeneratorFlavor;
 
 import java.util.*;
@@ -210,7 +211,8 @@ public class ConverterRegistry {
 		));
 		put(ModElementType.RECIPE, List.of(
 			new RecipeTypeConverter(),
-			new BedrockRecipeWildcardItemsFixer()
+			new BedrockRecipeWildcardItemsFixer(),
+			new RecipeRemovedWildcardItemsFixer()
 		));
 		put(ModElementType.ITEM, List.of(
 			new ItemDispenseBehaviorToItemExtensionConverter(),
