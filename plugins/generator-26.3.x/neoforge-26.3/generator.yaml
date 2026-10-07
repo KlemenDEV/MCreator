@@ -1,6 +1,6 @@
 name: NeoForge for @minecraft (@buildfileversion)
 status: stable
-buildfileversion: 26.3.0.48-beta
+buildfileversion: 26.3.0.54-beta
 
 import:
   - datapack-26.3.x
