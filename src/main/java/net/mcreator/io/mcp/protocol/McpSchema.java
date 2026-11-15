@@ -28,7 +28,7 @@ public class McpSchema {
 	public record Implementation(String name, String version) {}
 
 	public record InitializeResponse(String protocolVersion, ServerCapabilities capabilities, Implementation serverInfo,
-	                                 String instructions) {
+									 String instructions) {
 		public InitializeResponse(String protocolVersion, ServerCapabilities capabilities, Implementation serverInfo) {
 			this(protocolVersion, capabilities, serverInfo, null);
 		}
@@ -45,7 +45,7 @@ public class McpSchema {
 	public record ToolAnnotations(Double priorityHint, Boolean readOnlyHint, Boolean destructiveHint) {}
 
 	public record Tool(String name, String description, Object inputSchema, ToolAnnotations annotations,
-	                   Object outputSchema) {
+					   Object outputSchema) {
 		public Tool(String name, String description, Object inputSchema, ToolAnnotations annotations) {
 			this(name, description, inputSchema, annotations, null);
 		}
@@ -65,17 +65,21 @@ public class McpSchema {
 		}
 	}
 
-	public record Content(String type, String text, Annotations annotations) {
+	public record Content(String type, String text, String data, String mimeType, Annotations annotations) {
 		public Content(String type, String text) {
-			this(type, text, null);
+			this(type, text, null, null, null);
 		}
 
 		public static Content text(String text) {
-			return new Content("text", text, null);
+			return new Content("text", text, null, null, null);
 		}
 
 		public static Content text(String text, Annotations annotations) {
-			return new Content("text", text, annotations);
+			return new Content("text", text, null, null, annotations);
+		}
+
+		public static Content image(String dataBase64, String mimeType) {
+			return new Content("image", null, dataBase64, mimeType, null);
 		}
 	}
 

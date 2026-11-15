@@ -19,12 +19,13 @@
 package net.mcreator.ui.minecraft;
 
 import net.mcreator.element.parts.TextureHolder;
+import net.mcreator.ui.MCreator;
 import net.mcreator.ui.dialogs.TypedTextureSelectorDialog;
 import net.mcreator.ui.init.L10N;
 import net.mcreator.ui.init.UIRES;
-import net.mcreator.ui.validation.IOptionalValueContainer;
 import net.mcreator.ui.validation.component.VButton;
 import net.mcreator.ui.validation.validators.NonEmptyValidator;
+import net.mcreator.ui.workspace.resources.TextureType;
 import net.mcreator.util.image.IconUtils;
 import net.mcreator.util.image.ImageUtils;
 import net.mcreator.workspace.resources.CustomTexture;
@@ -37,7 +38,7 @@ import java.awt.event.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public class TextureSelectionButton extends VButton implements IOptionalValueContainer {
+public class TextureSelectionButton extends VButton implements ITextureContainer {
 
 	@Nullable private Texture selectedTexture = null;
 
@@ -47,6 +48,14 @@ public class TextureSelectionButton extends VButton implements IOptionalValueCon
 	private boolean uvFlip;
 
 	private final List<ActionListener> textureSelectedListeners = new ArrayList<>();
+
+	public TextureSelectionButton(MCreator mcreator, TextureType textureType) {
+		this(new TypedTextureSelectorDialog(mcreator, textureType), 64);
+	}
+
+	public TextureSelectionButton(MCreator mcreator, TextureType textureType, int size) {
+		this(new TypedTextureSelectorDialog(mcreator, textureType), size);
+	}
 
 	public TextureSelectionButton(TypedTextureSelectorDialog selectorDialog) {
 		this(selectorDialog, 64);
@@ -115,17 +124,21 @@ public class TextureSelectionButton extends VButton implements IOptionalValueCon
 		}
 	}
 
-	public void setTexture(@Nullable TextureHolder texture) {
+	@Override public void setTexture(@Nullable TextureHolder texture) {
 		if (texture != null) {
 			setTexture(texture.toTexture(selectorDialog.getTextureType()));
 		}
 	}
 
-	public TextureHolder getTextureHolder() {
+	@Override public TextureHolder getTextureHolder() {
 		return new TextureHolder(selectorDialog.getMCreator().getWorkspace(), selectedTexture);
 	}
 
-	public boolean hasTexture() {
+	@Override public Texture getTexture() {
+		return selectedTexture;
+	}
+
+	@Override public boolean hasTexture() {
 		return selectedTexture != null && !selectedTexture.getTextureName().isEmpty();
 	}
 
@@ -137,10 +150,6 @@ public class TextureSelectionButton extends VButton implements IOptionalValueCon
 		this.uvFlip = uvFlip;
 		repaint();
 		return this;
-	}
-
-	@Override public boolean isEmpty() {
-		return !hasTexture();
 	}
 
 	public TextureSelectionButton requireValue() {
